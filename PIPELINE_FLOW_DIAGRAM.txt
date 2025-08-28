@@ -1,0 +1,137 @@
+"""
+Q-SECURE FRAUD DETECTION PIPELINE FLOW DIAGRAM
+============================================
+
+📊 TRANSACTION INPUT
+       ↓
+🔧 FEATURE EXTRACTION
+   ├── Amount Normalization (log scale)
+   ├── Merchant Risk Score
+   ├── User Risk Score  
+   ├── Time Risk Factor
+   ├── Location Risk
+   └── Velocity Score
+       ↓
+🔀 PARALLEL MODEL ANALYSIS
+   ┌─────────────────┬─────────────────┬─────────────────┐
+   ↓                 ↓                 ↓                 ↓
+🤖 CLASSICAL ML    🔬 QUANTUM         ⚛️ QUANTUM        🔍 ENSEMBLE
+                     AUTOENCODER       DEEP SCAN         QUANTUM
+                                                        ANOMALY
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ Random Forest   │ │ 6-Qubit Circuit │ │ 4-Qubit Kernel  │ │ QAE + Kernel    │
+│ XGBoost         │ │ Encoder/Decoder │ │ ZZ Feature Map  │ │ Score Fusion    │
+│ Gradient Boost  │ │ Latent Space    │ │ SVM Classifier  │ │ Calibration     │
+│ Neural Network  │ │ Reconstruction  │ │ Entanglement    │ │ User Models     │
+└─────────────────┘ └─────────────────┘ └─────────────────┘ └─────────────────┘
+       ↓                 ↓                 ↓                 ↓
+┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ Fraud Prob      │ │ Anomaly Score   │ │ Fraud Score     │ │ Combined Score  │
+│ 0.0 - 1.0       │ │ Based on        │ │ Quantum Kernel  │ │ Multi-model     │
+│ Confidence      │ │ Fidelity Loss   │ │ Similarity      │ │ Consensus       │
+│ Algorithm Used  │ │ Circuit Depth=3 │ │ State Vector    │ │ User Baseline   │
+└─────────────────┘ └─────────────────┘ └─────────────────┘ └─────────────────┘
+
+🎯 SCORE FUSION ENGINE
+   ┌─────────────────────────────────────────────────────────┐
+   │ Weighted Combination:                                   │
+   │ • Classical ML:    40% weight                          │
+   │ • Quantum AE:      25% weight                          │
+   │ • Quantum Kernel:  25% weight                          │
+   │ • Ensemble Boost:  10% weight (if 2+ models agree)    │
+   └─────────────────────────────────────────────────────────┘
+       ↓
+🚨 RISK ASSESSMENT
+   ├── Critical (≥0.95): 🚨 Block Transaction + Freeze Account
+   ├── High (≥0.8):      ⚠️ Additional Authentication Required  
+   ├── Medium (≥0.6):    📊 Enhanced Monitoring
+   └── Low (<0.6):       ✅ Normal Processing
+
+📋 RECOMMENDATIONS ENGINE
+   ├── Immediate Actions (Critical/High Risk)
+   ├── Monitoring Requirements (Medium Risk)
+   ├── Pattern Analysis Insights
+   └── Quantum-Specific Anomaly Alerts
+
+📊 PERFORMANCE TRACKING
+   ├── Model Agreement Analysis
+   ├── Execution Time Monitoring  
+   ├── Accuracy Metrics
+   └── False Positive/Negative Rates
+
+═══════════════════════════════════════════════════════════
+
+QUANTUM MODEL DETAILS:
+═══════════════════════════════════════════════════════════
+
+🔬 QUANTUM AUTOENCODER (6 QUBITS)
+┌─────────────────────────────────────────────────────────┐
+│ Input Layer (4 qubits) → Latent Space (2 qubits)       │
+│ ┌─────┐    ┌─────┐    ┌─────┐    ┌─────┐               │
+│ │ q₀  │────│ RY  │────│ CNOT│────│ ...  │ Feature Data │
+│ │ q₁  │────│ RZ  │────│ CNOT│────│ ...  │               │
+│ │ q₂  │────│ RY  │────│ CNOT│────│ ...  │               │
+│ │ q₃  │────│ RZ  │────│ CNOT│────│ ...  │               │
+│ └─────┘    └─────┘    └─────┘    └─────┘               │
+│     ↓                                                   │
+│ Latent Representation (2 qubits compressed)            │
+│ ┌─────┐    ┌─────┐                                     │
+│ │ q₄  │────│ ...  │ Compressed Features                │
+│ │ q₅  │────│ ...  │                                    │
+│ └─────┘    └─────┘                                     │
+│     ↓                                                   │
+│ Decoder: Reconstruct → Compare → Fidelity Score        │
+│ Anomaly = Low Reconstruction Fidelity                  │
+└─────────────────────────────────────────────────────────┘
+
+⚛️ QUANTUM DEEP SCAN (4 QUBITS)
+┌─────────────────────────────────────────────────────────┐
+│ ZZ Feature Map + Quantum Kernel SVM                    │
+│ ┌─────┐    ┌─────┐    ┌─────┐    ┌─────┐               │
+│ │ q₀  │────│ RZ  │────│ ZZ  │────│ RZ  │ Transaction   │
+│ │ q₁  │────│ RZ  │────│ ZZ  │────│ RZ  │ Features      │
+│ │ q₂  │────│ RZ  │────│ ZZ  │────│ RZ  │ (Amount,      │
+│ │ q₃  │────│ RZ  │────│ ZZ  │────│ RZ  │ Risk Scores)  │
+│ └─────┘    └─────┘    └─────┘    └─────┘               │
+│     ↓                                                   │
+│ Quantum State |ψ⟩ → Kernel Matrix K(x,x')             │
+│ K(x,x') = |⟨ψ(x)|ψ(x')⟩|²                            │
+│     ↓                                                   │
+│ Classical SVM with Quantum Kernel                      │
+│ Fraud Classification + Confidence Score                │
+└─────────────────────────────────────────────────────────┘
+
+🔍 ENSEMBLE QUANTUM ANOMALY DETECTOR
+┌─────────────────────────────────────────────────────────┐
+│ Combines QAE + Quantum Kernel + User Baselines         │
+│                                                         │
+│ Per-User Models:                                        │
+│ • Individual QAE training on user's normal patterns    │
+│ • Quantum kernel similarity to user's transaction history│
+│ • Dynamic threshold adjustment                          │
+│                                                         │
+│ Global Models:                                          │
+│ • Population-wide anomaly detection                     │
+│ • Cross-user pattern recognition                        │
+│ • Advanced threat detection                             │
+└─────────────────────────────────────────────────────────┘
+
+EXECUTION FLOW SUMMARY:
+═══════════════════════════════════════════════════════════
+1. Transaction arrives → Feature extraction (6 dimensions)
+2. Classical ML models process all features → Fraud probability
+3. QAE encodes features into 6-qubit circuit → Anomaly score  
+4. Quantum kernel maps 4 features to quantum states → Fraud score
+5. Ensemble detector combines QAE + Kernel → Meta score
+6. Weighted fusion: 40% classical + 25% QAE + 25% kernel + 10% boost
+7. Risk assessment → Recommendations → Action triggers
+8. Performance logging → Model adaptation → Continuous learning
+
+QUANTUM ADVANTAGES:
+═══════════════════════════════════════════════════════════
+• QAE detects subtle pattern deviations through quantum compression
+• Quantum kernels capture non-linear relationships via entanglement  
+• Quantum superposition enables parallel pattern matching
+• Interference patterns reveal hidden correlations in fraud data
+• Quantum noise simulation improves robustness to adversarial attacks
+"""

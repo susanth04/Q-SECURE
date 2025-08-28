@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q-Secure Live Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes quantum-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .quantum-pulse { animation: quantum-pulse 2s ease-in-out infinite; }
+        
+        @keyframes slide-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .slide-up { animation: slide-up 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-slate-800 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2">
+                <span class="text-blue-400">Q-Secure</span> Live Demo
+            </h1>
+            <p class="text-slate-300">Real-Time Quantum-Enhanced Fraud Detection</p>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="bg-slate-800/50 rounded-lg p-4 mb-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="connection-status" class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <span id="connection-text">Connecting to Q-Secure...</span>
+                </div>
+                <div class="text-sm text-slate-400">
+                    <span id="client-count">0</span> clients connected
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Send Money Section -->
+            <div class="bg-slate-800/50 rounded-lg p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                    💸 Send Money
+                    <span class="text-sm text-slate-400">(Mock Demo)</span>
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">From User</label>
+                        <select id="sender" class="w-full bg-slate-700 border border-slate-600 rounded px-3 py-2">
+                            <option value="">Select sender...</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">To User</label>
+                        <select id="recipient" class="w-full bg-slate-700 border border-slate-600 rounded px-3 py-2">
+                            <option value="">Select recipient...</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Amount ($)</label>
+                        <input 
+                            type="number" 
+                            id="amount" 
+                            placeholder="0.00" 
+                            step="0.01"
+                            class="w-full bg-slate-700 border border-slate-600 rounded px-3 py-2"
+                        >
+                    </div>
+                    
+                    <button 
+                        id="send-btn" 
+                        onclick="sendMoney()" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-600 disabled:cursor-not-allowed text-white py-2 px-4 rounded transition-colors"
+                    >
+                        Send Money
+                    </button>
+                </div>
+
+                <!-- Quick Send Buttons -->
+                <div class="mt-6 pt-4 border-t border-slate-600">
+                    <p class="text-sm text-slate-400 mb-3">Quick Demo Scenarios:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="quickSend('alice_2024', 'bob_crypto', 50)" class="bg-green-600/20 hover:bg-green-600/30 border border-green-600/50 text-green-300 text-xs py-2 px-3 rounded">
+                            ✅ Low Risk ($50)
+                        </button>
+                        <button onclick="quickSend('bob_crypto', 'diana_donor', 800)" class="bg-yellow-600/20 hover:bg-yellow-600/30 border border-yellow-600/50 text-yellow-300 text-xs py-2 px-3 rounded">
+                            ⚡ Quantum Scan ($800)
+                        </button>
+                        <button onclick="quickSend('eve_suspicious', 'charlie_new', 2000)" class="bg-red-600/20 hover:bg-red-600/30 border border-red-600/50 text-red-300 text-xs py-2 px-3 rounded">
+                            🚨 High Risk ($2000)
+                        </button>
+                        <button onclick="quickSend('alice_2024', 'diana_donor', 500, 'Charity & Donations')" class="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-600/50 text-purple-300 text-xs py-2 px-3 rounded">
+                            🎯 Unusual Category
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Transaction Feed -->
+            <div class="bg-slate-800/50 rounded-lg p-6">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                    📡 Live Transaction Feed
+                    <div id="quantum-indicator" class="w-2 h-2 rounded-full bg-purple-500 quantum-pulse"></div>
+                </h2>
+                
+                <div id="transaction-feed" class="space-y-3 max-h-96 overflow-y-auto">
+                    <div class="text-center text-slate-400 py-8">
+                        <div class="text-2xl mb-2">🔄</div>
+                        <p>Waiting for transactions...</p>
+                        <p class="text-sm">Try sending money or wait for auto-generated transactions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Stats -->
+        <div class="mt-8 grid md:grid-cols-4 gap-4">
+            <div class="bg-slate-800/50 rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-blue-400" id="total-transactions">0</div>
+                <div class="text-sm text-slate-400">Total Transactions</div>
+            </div>
+            <div class="bg-slate-800/50 rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-green-400" id="approved-count">0</div>
+                <div class="text-sm text-slate-400">Approved</div>
+            </div>
+            <div class="bg-slate-800/50 rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-purple-400" id="quantum-count">0</div>
+                <div class="text-sm text-slate-400">Quantum Scans</div>
+            </div>
+            <div class="bg-slate-800/50 rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-red-400" id="flagged-count">0</div>
+                <div class="text-sm text-slate-400">Flagged</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let transactions = [];
+        let stats = { total: 0, approved: 0, quantum: 0, flagged: 0 };
+
+        // Initialize WebSocket connection
+        function connectWebSocket() {
+            // In real implementation, this would connect to ws://localhost:8001/ws/live-transactions
+            // For demo purposes, we'll simulate it
+            
+            document.getElementById('connection-status').className = 'w-3 h-3 rounded-full bg-green-500';
+            document.getElementById('connection-text').textContent = 'Connected to Q-Secure Live Feed';
+            
+            // Simulate receiving transactions every 5 seconds
+            setInterval(simulateTransaction, 5000);
+            
+            console.log('🔗 WebSocket connected (simulated)');
+        }
+
+        // Load mock users
+        async function loadUsers() {
+            const users = {
+                "alice_2024": "Alice Johnson (Low Risk)",
+                "bob_crypto": "Bob Wilson (Medium Risk)", 
+                "charlie_new": "Charlie Brown (Low Risk)",
+                "diana_donor": "Diana Prince (High Risk)",
+                "eve_suspicious": "Eve Shadow (Very High Risk)"
+            };
+
+            const senderSelect = document.getElementById('sender');
+            const recipientSelect = document.getElementById('recipient');
+
+            Object.entries(users).forEach(([id, name]) => {
+                const option1 = new Option(name, id);
+                const option2 = new Option(name, id);
+                senderSelect.add(option1);
+                recipientSelect.add(option2);
+            });
+        }
+
+        // Send money function
+        async function sendMoney() {
+            const sender = document.getElementById('sender').value;
+            const recipient = document.getElementById('recipient').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            if (!sender || !recipient || !amount || amount <= 0) {
+                alert('Please fill all fields with valid values');
+                return;
+            }
+
+            if (sender === recipient) {
+                alert('Sender and recipient cannot be the same');
+                return;
+            }
+
+            const btn = document.getElementById('send-btn');
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+
+            // Simulate API call
+            setTimeout(() => {
+                const transaction = createMockTransaction(sender, recipient, amount);
+                addTransactionToFeed(transaction);
+                
+                btn.disabled = false;
+                btn.textContent = 'Send Money';
+                
+                // Clear form
+                document.getElementById('amount').value = '';
+            }, 1000);
+        }
+
+        // Quick send function
+        function quickSend(sender, recipient, amount, category = 'P2P (Peer-to-Peer)') {
+            document.getElementById('sender').value = sender;
+            document.getElementById('recipient').value = recipient;
+            document.getElementById('amount').value = amount;
+            sendMoney();
+        }
+
+        // Create mock transaction
+        function createMockTransaction(senderId, recipientId, amount, category = 'P2P (Peer-to-Peer)') {
+            const users = {
+                "alice_2024": "Alice Johnson",
+                "bob_crypto": "Bob Wilson", 
+                "charlie_new": "Charlie Brown",
+                "diana_donor": "Diana Prince",
+                "eve_suspicious": "Eve Shadow"
+            };
+
+            // Simulate risk calculation
+            let riskScore, decision, modelUsed, processingTime;
+            
+            if (amount < 100) {
+                riskScore = Math.random() * 0.3;
+                decision = 'APPROVED';
+                modelUsed = 'Classical Rules';
+                processingTime = 25 + Math.random() * 20;
+            } else if (amount < 1000) {
+                riskScore = 0.3 + Math.random() * 0.4;
+                decision = Math.random() > 0.3 ? 'APPROVED' : 'FLAGGED';
+                modelUsed = 'Quantum Deep Scan';
+                processingTime = 800 + Math.random() * 400;
+            } else {
+                riskScore = 0.7 + Math.random() * 0.3;
+                decision = 'FLAGGED';
+                modelUsed = 'Classical Rules';
+                processingTime = 15 + Math.random() * 10;
+            }
+
+            return {
+                id: `txn_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+                timestamp: new Date().toISOString(),
+                sender_name: users[senderId],
+                recipient_name: users[recipientId],
+                amount: amount,
+                category: category,
+                decision: decision,
+                risk_score: riskScore,
+                model_used: modelUsed,
+                processing_time_ms: processingTime,
+                confidence: 0.85 + Math.random() * 0.15
+            };
+        }
+
+        // Simulate incoming transaction
+        function simulateTransaction() {
+            const users = ["alice_2024", "bob_crypto", "charlie_new", "diana_donor"];
+            const sender = users[Math.floor(Math.random() * users.length)];
+            let recipient = users[Math.floor(Math.random() * users.length)];
+            while (recipient === sender) {
+                recipient = users[Math.floor(Math.random() * users.length)];
+            }
+            
+            const amount = 50 + Math.random() * 500;
+            const transaction = createMockTransaction(sender, recipient, amount);
+            addTransactionToFeed(transaction);
+        }
+
+        // Add transaction to feed
+        function addTransactionToFeed(transaction) {
+            transactions.unshift(transaction);
+            if (transactions.length > 10) transactions.pop();
+
+            updateStats(transaction);
+            renderTransactionFeed();
+        }
+
+        // Update statistics
+        function updateStats(transaction) {
+            stats.total++;
+            
+            if (transaction.decision === 'APPROVED') stats.approved++;
+            else if (transaction.decision === 'FLAGGED') stats.flagged++;
+            
+            if (transaction.model_used === 'Quantum Deep Scan') stats.quantum++;
+
+            document.getElementById('total-transactions').textContent = stats.total;
+            document.getElementById('approved-count').textContent = stats.approved;
+            document.getElementById('quantum-count').textContent = stats.quantum;
+            document.getElementById('flagged-count').textContent = stats.flagged;
+        }
+
+        // Render transaction feed
+        function renderTransactionFeed() {
+            const feed = document.getElementById('transaction-feed');
+            
+            if (transactions.length === 0) return;
+
+            feed.innerHTML = transactions.map(tx => {
+                const statusColor = {
+                    'APPROVED': 'green',
+                    'FLAGGED': 'red', 
+                    'ESCALATED': 'yellow'
+                }[tx.decision] || 'gray';
+
+                const modelBadge = tx.model_used === 'Quantum Deep Scan' 
+                    ? '<span class="bg-purple-600/20 text-purple-300 text-xs px-2 py-1 rounded">⚡ Quantum</span>'
+                    : '<span class="bg-blue-600/20 text-blue-300 text-xs px-2 py-1 rounded">🔧 Classical</span>';
+
+                return `
+                    <div class="bg-slate-700/50 rounded-lg p-4 slide-up border-l-4 border-${statusColor}-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="font-medium">${tx.sender_name}</span>
+                                    <span class="text-slate-400">→</span>
+                                    <span class="font-medium">${tx.recipient_name}</span>
+                                </div>
+                                <div class="text-2xl font-bold text-${statusColor}-400">$${tx.amount.toFixed(2)}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-${statusColor}-400 font-bold">${tx.decision}</div>
+                                <div class="text-sm text-slate-400">${(tx.risk_score * 100).toFixed(1)}% risk</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <div class="flex gap-2">
+                                ${modelBadge}
+                                <span class="text-slate-400">${tx.processing_time_ms.toFixed(0)}ms</span>
+                            </div>
+                            <div class="text-slate-400">
+                                ${new Date(tx.timestamp).toLocaleTimeString()}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize the demo
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsers();
+            connectWebSocket();
+            
+            // Simulate some initial activity
+            setTimeout(() => {
+                document.getElementById('client-count').textContent = Math.floor(Math.random() * 5) + 1;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

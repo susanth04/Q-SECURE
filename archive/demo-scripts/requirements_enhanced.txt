@@ -1,0 +1,125 @@
+# Q-Secure Enhanced Requirements - Production Ready
+# Security-hardened dependencies for enterprise deployment
+
+# Core Data Science Libraries
+pandas>=1.5.0
+numpy>=1.21.0
+scikit-learn>=1.1.0
+
+# Quantum Computing (Optional - graceful fallback)
+qiskit>=0.45.0
+qiskit-aer>=0.12.0
+qiskit-machine-learning>=0.6.0
+
+# Security Libraries
+cryptography>=41.0.0       # AES encryption, key derivation
+bcrypt>=4.0.0              # Password hashing
+pyjwt>=2.8.0               # JWT token handling
+passlib>=1.7.4             # Password validation
+python-jose>=3.3.0         # JSON Web Signatures
+pyotp>=2.9.0               # TOTP/HOTP for 2FA
+
+# Input Validation & Sanitization
+cerberus>=1.3.4            # Data validation
+bleach>=6.0.0              # HTML/XSS sanitization
+validators>=0.20.0         # Email, URL, etc. validation
+python-decouple>=3.8       # Environment variable handling
+
+# Rate Limiting & Monitoring
+flask-limiter>=3.5.0       # API rate limiting
+redis>=4.6.0               # Session storage and caching
+psutil>=5.9.0              # System monitoring
+prometheus-client>=0.17.0  # Metrics collection
+
+# Logging & Audit
+structlog>=23.1.0          # Structured logging
+python-json-logger>=2.0.7  # JSON log formatting
+loguru>=0.7.0              # Enhanced logging
+
+# Production Deployment
+gunicorn>=21.2.0           # WSGI server
+uvicorn>=0.23.0            # ASGI server
+fastapi>=0.103.0           # Modern API framework
+pydantic>=2.4.0            # Data validation
+
+# Database Security
+sqlalchemy>=2.0.0          # SQL toolkit
+psycopg2-binary>=2.9.0     # PostgreSQL adapter
+pymongo>=4.5.0             # MongoDB driver
+
+# Additional Utilities
+python-dotenv>=1.0.0       # Environment variables
+click>=8.1.0               # CLI utilities
+tqdm>=4.66.0               # Progress bars
+joblib>=1.3.0              # Parallel processing
+
+# Visualization (Optional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+
+# Excel Support
+openpyxl>=3.1.0            # Excel file reading
+xlrd>=2.0.0                # Legacy Excel support
+
+# Testing & Quality Assurance
+pytest>=7.4.0             # Testing framework
+pytest-cov>=4.1.0         # Coverage reporting
+black>=23.7.0              # Code formatting
+flake8>=6.0.0              # Linting
+mypy>=1.5.0                # Type checking
+bandit>=1.7.0              # Security linting
+
+# Development Tools
+jupyter>=1.0.0             # Notebook environment
+ipywidgets>=8.1.0          # Interactive widgets
+notebook>=7.0.0            # Jupyter notebook
+
+# Documentation
+sphinx>=7.1.0              # Documentation generation
+mkdocs>=1.5.0              # Modern documentation
+
+# Container Support
+docker>=6.1.0              # Container management
+
+# Cloud Integration (Optional)
+boto3>=1.28.0              # AWS SDK
+azure-storage-blob>=12.17.0  # Azure storage
+google-cloud-storage>=2.10.0  # Google Cloud storage
+
+# Backup & Recovery
+schedule>=1.2.0            # Task scheduling
+py7zr>=0.20.0              # Archive compression
+
+# API Documentation
+flask-restx>=1.1.0         # API documentation
+flasgger>=0.9.7            # Swagger integration
+
+# Performance Monitoring
+memory-profiler>=0.61.0    # Memory usage profiling
+line-profiler>=4.1.0       # Line-by-line profiling
+
+# Network Security
+requests>=2.31.0           # HTTP library with security fixes
+urllib3>=2.0.0             # HTTP client
+certifi>=2023.7.0          # Certificate bundle
+
+# Configuration Management
+dynaconf>=3.2.0            # Configuration management
+configparser>=5.3.0        # Config file parsing
+
+# Task Queue (Optional)
+celery>=5.3.0              # Distributed task queue
+redis>=4.6.0               # Message broker
+
+# Health Checks
+healthcheck>=1.3.3         # Application health monitoring
+
+# Compliance & Audit
+audit-python-package>=0.2.0  # Package auditing
+
+# Version Information
+packaging>=23.1             # Version handling
+
+# Note: All versions specified ensure security patches are included
+# For production deployment, pin exact versions after testing

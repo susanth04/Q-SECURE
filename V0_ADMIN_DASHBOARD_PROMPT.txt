@@ -1,0 +1,139 @@
+Create a comprehensive React admin dashboard for "Q-Secure: Admin Control Center" - a powerful interface for administrators to monitor fraud detection, analyze transactions, and manage the system.
+
+CORE FEATURES:
+1. Admin Authentication: Secure login with username/password
+2. System Overview: Real-time statistics and health monitoring
+3. Transaction Monitoring: All transactions with detailed risk analysis
+4. Risk Analytics: Advanced fraud detection insights and quantum analysis
+5. User Management: View all users and their transaction patterns
+6. System Controls: Manage thresholds and system settings
+
+ADMIN AUTHENTICATION:
+- Login form with username/password
+- JWT token-based authentication
+- Role-based access (Super Admin, Analyst, Viewer)
+- Session management with auto-logout
+- Default credentials: admin/admin123, analyst/analyst123
+
+DASHBOARD SECTIONS:
+
+1. OVERVIEW DASHBOARD:
+- Total transactions count and volume
+- Fraud detection statistics (Approved/Flagged/Escalated)
+- System health indicators
+- Recent high-risk transactions
+- Real-time activity feed
+
+2. TRANSACTION MONITORING:
+- Comprehensive transaction table with filters
+- Risk score visualization with color coding
+- Quantum analysis details for escalated transactions
+- Search and filter by user, amount, category, risk level
+- Export capabilities
+
+3. RISK ANALYTICS:
+- Risk distribution charts and graphs
+- Quantum vs Classical model performance
+- Category-based risk analysis
+- Time-based fraud trends
+- Model accuracy metrics
+
+4. USER MANAGEMENT:
+- User list with risk profiles
+- Individual user transaction history
+- User behavior patterns
+- Risk profile management
+
+5. SYSTEM CONTROLS (Super Admin only):
+- Risk threshold configuration
+- Model status and health
+- System logs and audit trails
+- Performance monitoring
+
+UI REQUIREMENTS:
+- Professional dark theme with data visualization focus
+- Color scheme: Dark blue/gray background, accent colors for risk levels
+- Advanced data tables with sorting, filtering, pagination
+- Interactive charts and graphs (Chart.js or Recharts)
+- Real-time updates and notifications
+- Responsive design for desktop/tablet
+
+RISK VISUALIZATION:
+- Risk meter with animated progress bars
+- Color coding: Green (0-30%), Yellow (30-70%), Red (70-100%)
+- Quantum analysis breakdown with circuit visualization
+- Decision flow diagrams
+- Performance metrics dashboards
+
+COMPONENTS NEEDED:
+- AdminLogin (authentication form)
+- DashboardLayout (sidebar navigation, header)
+- OverviewDashboard (statistics and charts)
+- TransactionTable (advanced data table)
+- RiskAnalytics (charts and metrics)
+- UserManagement (user list and details)
+- SystemControls (admin settings)
+- QuantumAnalysisDetail (detailed quantum results)
+
+TECHNICAL REQUIREMENTS:
+- React with TypeScript
+- State management with Zustand or Redux Toolkit
+- JWT authentication with protected routes
+- Data visualization with Chart.js or Recharts
+- Advanced table with react-table
+- Real-time updates with polling or WebSocket simulation
+- Export functionality (CSV/PDF)
+
+API INTEGRATION:
+```typescript
+// Admin authentication
+const login = await fetch('/api/admin/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username, password })
+});
+
+// Get admin statistics
+const stats = await fetch('/api/admin/stats', {
+  headers: { 'Authorization': `Bearer ${token}` }
+});
+
+// Get all transactions
+const transactions = await fetch('/api/admin/transactions?limit=100', {
+  headers: { 'Authorization': `Bearer ${token}` }
+});
+
+// Get all users
+const users = await fetch('/api/admin/users', {
+  headers: { 'Authorization': `Bearer ${token}` }
+});
+```
+
+ROLE-BASED ACCESS:
+- Super Admin: Full access to all features
+- Analyst: View transactions, analytics, limited user management
+- Viewer: Read-only access to dashboards and reports
+
+SECURITY FEATURES:
+- Protected routes requiring authentication
+- Role-based component rendering
+- Secure token storage
+- Auto-logout on token expiration
+- Audit logging of admin actions
+
+ADVANCED FEATURES:
+- Real-time transaction monitoring
+- Quantum analysis visualization
+- Risk trend analysis
+- Automated alerting for high-risk transactions
+- System performance monitoring
+- Export and reporting capabilities
+
+DESIGN PRINCIPLES:
+- Data-dense but organized layout
+- Quick access to critical information
+- Professional enterprise-grade appearance
+- Efficient workflow for fraud analysts
+- Clear visual hierarchy for different risk levels
+
+Make it look like a professional fraud detection control center with comprehensive monitoring and analysis capabilities.

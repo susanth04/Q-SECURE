@@ -1,0 +1,85 @@
+Create a modern React web app for "Q-Secure: User Transaction Interface" - a clean, simple interface for users to send money with basic fraud detection feedback.
+
+CORE FEATURES:
+1. User Selection: Dropdown to select current user (Alice, Bob, Carol, David)
+2. Send Money Form: Amount input, recipient selection, transaction category dropdown
+3. Simple Risk Indicator: Basic color-coded feedback (Green/Yellow/Red)
+4. Transaction Confirmation: Success/warning messages after sending
+5. Personal Transaction History: User's own transaction list with basic info
+
+USER INTERFACE REQUIREMENTS:
+- Clean, minimalist design focused on ease of use
+- Mobile-first responsive design
+- Simple color scheme: Blue (primary), Green (success), Yellow (caution), Red (warning)
+- No complex analytics or detailed risk breakdowns
+- Focus on transaction flow, not fraud analysis details
+
+TRANSACTION CATEGORIES:
+["Food & Dining", "Personal Spending", "Household & Utilities", "Travel", "Business & Professional", "Charity & Donations", "P2P (Peer-to-Peer)", "Government & Civic", "Investment", "Subscriptions & Entertainment"]
+
+MOCK USERS:
+- Alice Johnson (Low risk profile, $5,000 balance)
+- Bob Smith (Medium risk, $12,000 balance) 
+- Carol Davis (High risk, $8,500 balance)
+- David Wilson (New user, $3,200 balance)
+
+USER FLOW:
+1. Select your user identity from dropdown
+2. Choose recipient and enter amount
+3. Select transaction category
+4. See simple risk preview (just color indicator)
+5. Click "Send Money" 
+6. Get confirmation: ✅ Sent / ⚠️ Review Required / ❌ Blocked
+7. View personal transaction history
+
+COMPONENTS NEEDED:
+- UserSelector (dropdown for current user)
+- SendMoneyForm (simple form with amount, recipient, category)
+- RiskIndicator (simple colored dot/badge)
+- TransactionConfirmation (success/warning modal)
+- PersonalHistory (user's transaction list)
+- Balance display
+
+TECHNICAL:
+- Use React with TypeScript
+- Simple state management (useState/useContext)
+- API calls to backend: POST /analyze, GET /user/{id}/transactions, GET /users
+- LocalStorage for current user preference
+- Responsive design with Tailwind CSS
+- Simple loading states and error handling
+
+API INTEGRATION:
+```typescript
+// Send transaction
+const response = await fetch('/api/analyze', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    user_id: currentUser.id,
+    transaction: { amount, category, date: new Date().toISOString() },
+    history: userHistory
+  })
+});
+
+// Get user transactions
+const history = await fetch(`/api/user/${userId}/transactions?limit=20`);
+
+// Get all users for selection
+const users = await fetch('/api/users');
+```
+
+DESIGN PRINCIPLES:
+- Keep it simple - users don't need to see complex fraud analysis
+- Fast and intuitive - focus on completing transactions quickly
+- Clear feedback - obvious success/failure states
+- Personal focus - only show user's own data
+- Trust-building - professional but approachable design
+
+NO ADMIN FEATURES:
+- No system-wide analytics
+- No detailed risk breakdowns
+- No quantum analysis visualization
+- No user management
+- No system monitoring
+
+Make it feel like a modern banking app focused on peer-to-peer transfers with subtle fraud protection running in the background.
